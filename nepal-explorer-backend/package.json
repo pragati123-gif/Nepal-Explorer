@@ -1,0 +1,23 @@
+{
+  "name": "nepal-explorer-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Nepal Explorer - Nepal Travel Booking Website (ST5007CEM Web Development)",
+  "license": "ISC",
+  "author": "Pragati Surkheti",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "show-users": "node src/scripts/showUsers.js",
+    "reset-users": "node src/scripts/resetUsers.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3"
+  }
+}
