@@ -1,8 +1,13 @@
 import bcrypt from "bcryptjs";
 import { AppError } from "../utils/AppError.js";
 import { validateRegister, validateLogin } from "../utils/validator.js";
-import { signToken, COOKIE_NAME, cookieOptions } from "../utils/token.js";
-import { createUser, findByEmail } from "../models/userModel.js";
+import {
+  signToken,
+  COOKIE_NAME,
+  cookieOptions,
+  clearCookieOptions,
+} from "../utils/token.js";
+import { createUser, findByEmail, findById } from "../models/userModel.js";
 
 export async function register(req, res) {
   const error = validateRegister(req.body);
@@ -44,4 +49,17 @@ export async function login(req, res) {
       role: user.role,
     },
   });
+}
+
+export async function me(req, res) {
+  const user = await findById(req.userId);
+  if (!user) {
+    throw new AppError("User no longer exists", 401);
+  }
+  res.json({ user });
+}
+
+export function logout(req, res) {
+  res.clearCookie(COOKIE_NAME, clearCookieOptions);
+  res.json({ message: "Logged out successfully" });
 }
