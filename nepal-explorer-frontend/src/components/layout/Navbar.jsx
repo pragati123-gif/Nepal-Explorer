@@ -51,6 +51,14 @@ export default function Navbar() {
               <Button as={Link} to="/dashboard" variant="ghost">
                 Dashboard
               </Button>
+              <Button as={Link} to="/destinations" variant="ghost">
+                Destinations
+              </Button>
+              {user.role === "admin" && (
+                <Button as={Link} to="/admin/users" variant="ghost">
+                  Users
+                </Button>
+              )}
               <Button variant="outline" onClick={handleLogout}>
                 Log out
               </Button>
@@ -105,6 +113,24 @@ export default function Navbar() {
                   >
                     Dashboard
                   </Button>
+                  <Button
+                    as={Link}
+                    to="/destinations"
+                    variant="outline"
+                    onClick={closeMenu}
+                  >
+                    Destinations
+                  </Button>
+                  {user.role === "admin" && (
+                    <Button
+                      as={Link}
+                      to="/admin/users"
+                      variant="outline"
+                      onClick={closeMenu}
+                    >
+                      Users
+                    </Button>
+                  )}
                   <Button onClick={handleLogout}>Log out</Button>
                 </>
               ) : (

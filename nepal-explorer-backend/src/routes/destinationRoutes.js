@@ -6,15 +6,15 @@ import {
   updateDestination,
   deleteDestination,
 } from "../controllers/destinationController.js";
+import { authorize } from "../middleware/authMiddleware.js";
 
 const router = Router();
 
 router.get("/", getDestinations);
 router.get("/:id", getDestinationById);
 
-router.post("/", createDestination);
-router.put("/:id", updateDestination);
-
-router.delete("/:id", deleteDestination);
+router.post("/", authorize("admin"), createDestination);
+router.put("/:id", authorize("admin"), updateDestination);
+router.delete("/:id", authorize("admin"), deleteDestination);
 
 export default router;

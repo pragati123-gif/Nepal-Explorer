@@ -1,87 +1,70 @@
-import { destinations, generateId } from "../data/destinationData.js";
 import { AppError } from "../utils/AppError.js";
 import { validateDestination } from "../utils/validator.js";
+import * as Destination from "../models/destinationModel.js";
 
-// GET /api/destinations?search=pok&category=Cultural
-// Supports the project's "search and filter destinations" feature.
-export function getDestinations(req, res) {
-  const { search, category } = req.query;
-  let result = destinations;
-
-  if (category && category.toLowerCase() !== "all") {
-    result = result.filter(
-      (d) => d.category.toLowerCase() === String(category).toLowerCase(),
-    );
+function parseId(value) {
+  const id = Number(value);
+  if (!Number.isInteger(id) || id < 1) {
+    throw new AppError("Invalid destination id", 400);
   }
-
-  if (search) {
-    const term = String(search).trim().toLowerCase();
-    result = result.filter(
-      (d) =>
-        d.name.toLowerCase().includes(term) ||
-        d.region.toLowerCase().includes(term) ||
-        d.description.toLowerCase().includes(term),
-    );
-  }
-
-  res.json(result);
+  return id;
 }
 
-export function getDestinationById(req, res) {
-  const id = Number(req.params.id);
-  const destination = destinations.find((d) => d.id === id);
+// GET /api/destinations?search=pok&category=Cultural
+export async function getDestinations(req, res) {
+  const { search, category } = req.query;
+  const destinations = await Destination.findAll({ category, search });
+  res.json(destinations);
+}
+
+export async function getDestinationById(req, res) {
+  const destination = await Destination.findById(parseId(req.params.id));
   if (!destination) {
     throw new AppError("Destination not found", 404);
   }
   res.json(destination);
 }
 
-export function createDestination(req, res) {
+export async function createDestination(req, res) {
   const error = validateDestination(req.body);
   if (error) {
     throw new AppError(error, 400);
   }
   const { name, category, region = "", price, description = "" } = req.body;
-  const newDestination = {
-    id: generateId(),
+  const destination = await Destination.create({
     name: name.trim(),
     category: category.trim(),
     region: region.trim(),
     price,
     description: description.trim(),
-  };
-  destinations.push(newDestination);
-  res.status(201).json(newDestination);
+  });
+  res.status(201).json(destination);
 }
 
-export function updateDestination(req, res) {
-  const id = Number(req.params.id);
-  const destination = destinations.find((d) => d.id === id);
-  if (!destination) {
-    throw new AppError("Destination not found", 404);
-  }
-
+export async function updateDestination(req, res) {
+  const id = parseId(req.params.id);
   const error = validateDestination(req.body);
   if (error) {
     throw new AppError(error, 400);
   }
-
   const { name, category, region = "", price, description = "" } = req.body;
-  destination.name = name.trim();
-  destination.category = category.trim();
-  destination.region = region.trim();
-  destination.price = price;
-  destination.description = description.trim();
-
+  const destination = await Destination.update(id, {
+    name: name.trim(),
+    category: category.trim(),
+    region: region.trim(),
+    price,
+    description: description.trim(),
+  });
+  if (!destination) {
+    throw new AppError("Destination not found", 404);
+  }
   res.json(destination);
 }
 
-export function deleteDestination(req, res) {
-  const id = Number(req.params.id);
-  const index = destinations.findIndex((d) => d.id === id);
-  if (index === -1) {
+export async function deleteDestination(req, res) {
+  const destination = await Destination.remove(parseId(req.params.id));
+  if (!destination) {
     throw new AppError("Destination not found", 404);
   }
-  const removed = destinations.splice(index, 1)[0];
-  res.json({ message: "Destination deleted", destination: removed });
+  res.json({ message: "Destination deleted", destination });
 }
