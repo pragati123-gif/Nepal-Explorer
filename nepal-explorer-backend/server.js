@@ -1,9 +1,12 @@
 import "dotenv/config";
 import express from "express";
+import path from "node:path";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import { UPLOAD_ROOT } from "./src/config/paths.js";
 import destinationRoutes from "./src/routes/destinationRoutes.js";
 import authRoutes from "./src/routes/authRoutes.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
 import { protect } from "./src/middleware/authMiddleware.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
@@ -22,6 +25,11 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
+
+app.use(
+  "/uploads/avatars",
+  express.static(path.join(UPLOAD_ROOT, "avatars"), { maxAge: "7d" }),
+);
 
 app.get("/", (req, res) => {
   res.send("Nepal Explorer backend says hello to you!");
@@ -44,6 +52,7 @@ app.get("/api/about", (req, res) => {
 
 app.use("/api/destinations", protect, destinationRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/profile", protect, profileRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
