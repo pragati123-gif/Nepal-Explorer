@@ -70,3 +70,30 @@ export function validateDestination(body) {
   }
   return null;
 }
+
+export function validatePackage(body) {
+  const { code, title, destination, days, price } = body ?? {};
+  if (
+    typeof code !== "string" ||
+    typeof title !== "string" ||
+    typeof destination !== "string"
+  ) {
+    return "Code, title, and destination must be text";
+  }
+  if (code.trim().length < 2 || code.trim().length > 20) {
+    return "Code must be 2 to 20 characters";
+  }
+  if (title.trim().length < 2) {
+    return "Title must be at least 2 characters";
+  }
+  if (destination.trim().length < 2) {
+    return "Destination must be at least 2 characters";
+  }
+  if (!Number.isInteger(days) || days < 1 || days > 30) {
+    return "Days must be a whole number from 1 to 30";
+  }
+  if (!Number.isInteger(price) || price <= 0) {
+    return "Price must be a whole number greater than 0";
+  }
+  return null;
+}
