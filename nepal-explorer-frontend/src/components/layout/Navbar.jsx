@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Container from "./Container";
 import Button from "../ui/Button";
 import Avatar from "../ui/Avatar";
+import { MountainIcon } from "../ui/Icons";
 import { useAuth } from "../../hooks/useAuth";
 
 const links = [
@@ -31,8 +32,12 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
-        <Link to="/" className="text-xl font-bold text-brand-700">
-          Nepal Explorer
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-xl font-bold text-brand-700"
+        >
+          <MountainIcon className="h-6 w-6" />
+          <span>Nepal Explorer</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -64,6 +69,9 @@ export default function Navbar() {
               </Button>
               <Button as={Link} to="/destinations" variant="ghost">
                 Destinations
+              </Button>
+              <Button as={Link} to="/packages" variant="ghost">
+                Packages
               </Button>
               {user.role === "admin" && (
                 <Button as={Link} to="/admin/users" variant="ghost">
@@ -138,6 +146,14 @@ export default function Navbar() {
                     onClick={closeMenu}
                   >
                     Destinations
+                  </Button>
+                  <Button
+                    as={Link}
+                    to="/packages"
+                    variant="outline"
+                    onClick={closeMenu}
+                  >
+                    Packages
                   </Button>
                   {user.role === "admin" && (
                     <Button

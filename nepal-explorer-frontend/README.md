@@ -12,7 +12,7 @@ Built with React, Vite, React Router, and Tailwind CSS.
 
 ## Features
 
-- Landing page introducing Nepal Explorer (`Hero` and `Features` sections)
-- User registration and login with client-side validation and httpOnly cookie sessions
-- Protected routes (`GuestRoute` and `ProtectedRoute`)
-- Protected `/dashboard` page listing destinations from `GET /api/destinations` with search and category filtering
+- Landing page introducing Nepal Explorer (`Hero`, `Features`, `PopularDestinations`, `TravelPackages`, and `HowItWorks` sections)
+- User registration with mandatory profile picture upload and login with httpOnly cookie sessions
+- Protected routes (`GuestRoute`, `ProtectedRoute`, and `RoleRoute`)
+- Protected `/dashboard`, `/destinations`, `/packages` (booking & itinerary PDF), `/profile` (self CRUD & avatar), and `/admin/users` (admin user CRUD) pages

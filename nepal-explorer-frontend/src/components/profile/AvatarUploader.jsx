@@ -110,12 +110,18 @@ export default function AvatarUploader() {
         <Button onClick={handleUpload} disabled={!file || busy}>
           {busy ? "Working..." : "Upload picture"}
         </Button>
-        {user?.avatar_path && (
+        {user?.role === "admin" && user?.avatar_path && (
           <Button variant="outline" onClick={handleRemove} disabled={busy}>
             Remove picture
           </Button>
         )}
       </div>
+      {user?.role !== "admin" && (
+        <p className="text-xs text-slate-500">
+          Profile picture is mandatory for traveller accounts. Upload a new
+          photo to replace it.
+        </p>
+      )}
     </div>
   );
 }

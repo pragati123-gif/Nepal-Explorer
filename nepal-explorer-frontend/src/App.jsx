@@ -8,13 +8,14 @@ import Register from "./pages/Register";
 import Terms from "./pages/Terms";
 import Dashboard from "./pages/Dashboard";
 import Destinations from "./pages/Destinations";
-import AdminUsers from "./pages/AdminUsers";
 import GuestRoute from "./routes/GuestRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import RoleRoute from "./routes/RoleRoute";
 import { api } from "./api/client";
 
 const Profile = lazy(() => import("./pages/Profile"));
+const Packages = lazy(() => import("./pages/Packages"));
+const AdminUsers = lazy(() => import("./pages/AdminUsers"));
 
 export default function App() {
   useEffect(() => {
@@ -40,6 +41,7 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/destinations" element={<Destinations />} />
+            <Route path="/packages" element={<Packages />} />
             <Route path="/profile" element={<Profile />} />
             <Route element={<RoleRoute roles={["admin"]} />}>
               <Route path="/admin/users" element={<AdminUsers />} />

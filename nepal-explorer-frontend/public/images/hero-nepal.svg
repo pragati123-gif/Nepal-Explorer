@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <circle cx="960" cy="120" r="56" fill="#fef08a" opacity="0.9"/>
+  <path d="M0 440 L180 260 L340 370 L540 160 L740 340 L920 200 L1200 420 L1200 600 L0 600 Z" fill="#1e293b"/>
+  <path d="M540 160 L615 240 L570 250 L540 215 L505 245 L465 235 Z" fill="url(#snow)"/>
+  <path d="M920 200 L985 265 L945 275 L920 245 L890 270 L855 260 Z" fill="url(#snow)"/>
+  <path d="M180 260 L225 305 L195 312 L180 295 L155 310 L135 305 Z" fill="url(#snow)"/>
+  <path d="M0 480 Q300 430 600 490 T1200 470 L1200 600 L0 600 Z" fill="#0f766e" opacity="0.85"/>
+  <path d="M0 530 Q350 495 700 540 T1200 520 L1200 600 L0 600 Z" fill="#064e3b"/>
+</svg>

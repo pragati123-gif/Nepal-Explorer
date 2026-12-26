@@ -1,10 +1,17 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Container from "../components/layout/Container";
 import Card from "../components/ui/Card";
 import Alert from "../components/ui/Alert";
 import Input from "../components/ui/Input";
 import { useAuth } from "../hooks/useAuth";
 import { getDestinations } from "../api/destinations";
+import {
+  CompassIcon,
+  MapPinIcon,
+  PackageIcon,
+  UsersIcon,
+} from "../components/ui/Icons";
 
 const CATEGORIES = [
   "All",
@@ -64,6 +71,46 @@ export default function Dashboard() {
         {new Date(user.created_at).toLocaleDateString()}.
       </p>
 
+      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <Link to="/destinations" className="group">
+          <Card className="flex items-center gap-3 transition-colors group-hover:border-brand-300">
+            <span className="rounded-lg bg-brand-50 p-2.5 text-brand-700">
+              <CompassIcon className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="font-semibold text-slate-900">Destinations</p>
+              <p className="text-xs text-slate-600">Explore Nepal places</p>
+            </div>
+          </Card>
+        </Link>
+        <Link to="/packages" className="group">
+          <Card className="flex items-center gap-3 transition-colors group-hover:border-brand-300">
+            <span className="rounded-lg bg-brand-50 p-2.5 text-brand-700">
+              <PackageIcon className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="font-semibold text-slate-900">Travel Packages</p>
+              <p className="text-xs text-slate-600">Book &amp; view itineraries</p>
+            </div>
+          </Card>
+        </Link>
+        <Link to={user.role === "admin" ? "/admin/users" : "/profile"} className="group">
+          <Card className="flex items-center gap-3 transition-colors group-hover:border-brand-300">
+            <span className="rounded-lg bg-brand-50 p-2.5 text-brand-700">
+              <UsersIcon className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="font-semibold text-slate-900">
+                {user.role === "admin" ? "User Management" : "My Profile"}
+              </p>
+              <p className="text-xs text-slate-600">
+                {user.role === "admin" ? "Manage portal accounts" : "Update details & photo"}
+              </p>
+            </div>
+          </Card>
+        </Link>
+      </div>
+
       <h2 className="mt-10 text-xl font-semibold text-slate-900">
         Destinations
       </h2>
@@ -120,7 +167,8 @@ export default function Dashboard() {
                   {destination.category}
                 </span>
               </div>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 inline-flex items-center gap-1 text-sm text-slate-500">
+                <MapPinIcon className="h-3.5 w-3.5 text-brand-600" />
                 {destination.region}
               </p>
               <p className="mt-2 text-sm text-slate-600">
