@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import { UPLOAD_ROOT } from "./src/config/paths.js";
 import destinationRoutes from "./src/routes/destinationRoutes.js";
+import packageRoutes from "./src/routes/packageRoutes.js";
 import authRoutes from "./src/routes/authRoutes.js";
 import profileRoutes from "./src/routes/profileRoutes.js";
 import { protect } from "./src/middleware/authMiddleware.js";
@@ -51,6 +52,7 @@ app.get("/api/about", (req, res) => {
 });
 
 app.use("/api/destinations", protect, destinationRoutes);
+app.use("/api/packages", protect, packageRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", protect, profileRoutes);
 
