@@ -4,6 +4,10 @@ import {
   createDestinationsTable,
   seedDestinations,
 } from "../models/destinationModel.js";
+import {
+  createPackageTables,
+  seedPackages,
+} from "../models/packageModel.js";
 import { seedAdmin } from "./seedAdmin.js";
 
 export async function initDb() {
@@ -12,5 +16,7 @@ export async function initDb() {
   await createUsersTable();
   await createDestinationsTable();
   await seedDestinations();
+  await createPackageTables();
+  await seedPackages();
   await seedAdmin();
 }
