@@ -1,0 +1,215 @@
+{
+  "info": {
+    "name": "Nepal Explorer API",
+    "description": "Complete API collection for Nepal Explorer (Auth, Profile CRUD, Admin Users CRUD, Destinations CRUD, Packages & Bookings & Itinerary PDF).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & About",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "GET About",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/about"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST Register (Mandatory Avatar)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Pragati Traveller", "type": "text" },
+                { "key": "email", "value": "traveller@example.com", "type": "text" },
+                { "key": "password", "value": "Password123!", "type": "text" },
+                { "key": "avatar", "type": "file", "src": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"traveller@example.com\",\n  \"password\": \"Password123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET Current User",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        },
+        {
+          "name": "POST Logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Profile (Self CRUD)",
+      "item": [
+        { "name": "GET Profile", "request": { "method": "GET", "url": "{{baseUrl}}/profile" } },
+        {
+          "name": "PUT Profile",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/profile",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pragati Updated\",\n  \"email\": \"traveller@example.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Profile Avatar",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/profile/avatar",
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "avatar", "type": "file", "src": "" }]
+            }
+          }
+        },
+        {
+          "name": "DELETE Profile Avatar (Admin Only)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/profile/avatar" }
+        },
+        { "name": "DELETE Profile", "request": { "method": "DELETE", "url": "{{baseUrl}}/profile" } }
+      ]
+    },
+    {
+      "name": "Admin Users CRUD",
+      "item": [
+        { "name": "GET All Users", "request": { "method": "GET", "url": "{{baseUrl}}/users" } },
+        { "name": "GET User By ID", "request": { "method": "GET", "url": "{{baseUrl}}/users/1" } },
+        {
+          "name": "POST Create User",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/users",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "New Admin", "type": "text" },
+                { "key": "email", "value": "newadmin@example.com", "type": "text" },
+                { "key": "password", "value": "Password123!", "type": "text" },
+                { "key": "role", "value": "admin", "type": "text" },
+                { "key": "avatar", "type": "file", "src": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Update User",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/users/2",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "name", "value": "Updated Name", "type": "text" },
+                { "key": "email", "value": "updated@example.com", "type": "text" },
+                { "key": "role", "value": "user", "type": "text" }
+              ]
+            }
+          }
+        },
+        { "name": "DELETE User", "request": { "method": "DELETE", "url": "{{baseUrl}}/users/2" } }
+      ]
+    },
+    {
+      "name": "Destinations CRUD",
+      "item": [
+        { "name": "GET Destinations", "request": { "method": "GET", "url": "{{baseUrl}}/destinations" } },
+        { "name": "GET Destination By ID", "request": { "method": "GET", "url": "{{baseUrl}}/destinations/1" } },
+        {
+          "name": "POST Create Destination (Admin)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/destinations",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rara Lake\",\n  \"category\": \"Nature\",\n  \"region\": \"Karnali Province\",\n  \"price\": 95,\n  \"description\": \"Remote alpine lake surrounded by pine forests.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update Destination (Admin)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/destinations/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pokhara\",\n  \"category\": \"Nature\",\n  \"region\": \"Gandaki Province\",\n  \"price\": 55,\n  \"description\": \"Updated lakeside description.\"\n}"
+            }
+          }
+        },
+        { "name": "DELETE Destination (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/destinations/7" } }
+      ]
+    },
+    {
+      "name": "Packages, Bookings & Itinerary PDF",
+      "item": [
+        { "name": "GET Packages", "request": { "method": "GET", "url": "{{baseUrl}}/packages" } },
+        { "name": "GET Package By ID", "request": { "method": "GET", "url": "{{baseUrl}}/packages/1" } },
+        {
+          "name": "POST Create Package (Admin)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/packages",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"ABC10\",\n  \"title\": \"Annapurna Base Camp Trek\",\n  \"destination\": \"Annapurna Region\",\n  \"days\": 10,\n  \"price\": 850\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Package Itinerary PDF (Admin)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/packages/1/itinerary",
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            }
+          }
+        },
+        { "name": "GET Package Itinerary PDF", "request": { "method": "GET", "url": "{{baseUrl}}/packages/1/itinerary" } },
+        { "name": "POST Book Package (User)", "request": { "method": "POST", "url": "{{baseUrl}}/packages/1/book" } },
+        { "name": "DELETE Cancel Booking (User)", "request": { "method": "DELETE", "url": "{{baseUrl}}/packages/1/book" } },
+        { "name": "GET Package Bookings (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/packages/1/bookings" } }
+      ]
+    }
+  ]
+}
