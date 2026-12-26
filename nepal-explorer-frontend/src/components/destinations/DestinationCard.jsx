@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Card from "../ui/Card";
 import Button from "../ui/Button";
+import { MapPinIcon } from "../ui/Icons";
 
 export default function DestinationCard({
   destination,
@@ -21,7 +22,10 @@ export default function DestinationCard({
         </span>
       </div>
       {destination.region && (
-        <p className="mt-1 text-sm text-slate-500">{destination.region}</p>
+        <p className="mt-1 inline-flex items-center gap-1 text-sm text-slate-500">
+          <MapPinIcon className="h-3.5 w-3.5 text-brand-600" />
+          {destination.region}
+        </p>
       )}
       {destination.description && (
         <p className="mt-2 text-sm text-slate-600">{destination.description}</p>
