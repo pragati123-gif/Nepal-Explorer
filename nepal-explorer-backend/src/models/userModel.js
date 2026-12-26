@@ -34,12 +34,12 @@ export async function findById(id) {
   return result.rows[0];
 }
 
-export async function createUser(name, email, passwordHash) {
+export async function createUser(name, email, passwordHash, avatarPath = null) {
   const result = await pool.query(
-    `INSERT INTO users (name, email, password_hash)
-VALUES ($1, $2, $3)
+    `INSERT INTO users (name, email, password_hash, avatar_path)
+VALUES ($1, $2, $3, $4)
 RETURNING ${PUBLIC_COLUMNS}`,
-    [name, email, passwordHash],
+    [name, email, passwordHash, avatarPath],
   );
   return result.rows[0];
 }
@@ -74,4 +74,76 @@ export async function setAvatar(id, avatarPath) {
     [avatarPath, id],
   );
   return result.rows[0];
+}
+
+export async function updateProfile(id, name, email, passwordHash = null) {
+  if (passwordHash) {
+    const result = await pool.query(
+      `UPDATE users SET name = $1, email = $2, password_hash = $3
+       WHERE id = $4 RETURNING ${PUBLIC_COLUMNS}`,
+      [name, email, passwordHash, id],
+    );
+    return result.rows[0];
+  }
+  const result = await pool.query(
+    `UPDATE users SET name = $1, email = $2
+     WHERE id = $3 RETURNING ${PUBLIC_COLUMNS}`,
+    [name, email, id],
+  );
+  return result.rows[0];
+}
+
+export async function adminCreateUser(
+  name,
+  email,
+  passwordHash,
+  role,
+  avatarPath = null,
+) {
+  const result = await pool.query(
+    `INSERT INTO users (name, email, password_hash, role, avatar_path)
+     VALUES ($1, $2, $3, $4, $5)
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [name, email, passwordHash, role, avatarPath],
+  );
+  return result.rows[0];
+}
+
+export async function adminUpdateUser(
+  id,
+  { name, email, role, passwordHash = null, avatarPath },
+) {
+  const fields = ["name = $1", "email = $2", "role = $3"];
+  const values = [name, email, role];
+
+  if (passwordHash) {
+    values.push(passwordHash);
+    fields.push(`password_hash = $${values.length}`);
+  }
+  if (avatarPath !== undefined) {
+    values.push(avatarPath);
+    fields.push(`avatar_path = $${values.length}`);
+  }
+
+  values.push(id);
+  const result = await pool.query(
+    `UPDATE users SET ${fields.join(", ")} WHERE id = $${values.length} RETURNING ${PUBLIC_COLUMNS}`,
+    values,
+  );
+  return result.rows[0];
+}
+
+export async function deleteUserById(id) {
+  const result = await pool.query(
+    `DELETE FROM users WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
+    [id],
+  );
+  return result.rows[0];
+}
+
+export async function countAdmins() {
+  const result = await pool.query(
+    "SELECT COUNT(*)::int AS count FROM users WHERE role = 'admin'",
+  );
+  return result.rows[0].count;
 }
