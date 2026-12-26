@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import Card from "../components/ui/Card";
-import Input from "../components/ui/Input";
-import PasswordInput from "../components/ui/PasswordInput";
-import Button from "../components/ui/Button";
-import Alert from "../components/ui/Alert";
-import Avatar from "../components/ui/Avatar";
+import Card from "../ui/Card";
+import Input from "../ui/Input";
+import PasswordInput from "../ui/PasswordInput";
+import Button from "../ui/Button";
+import Alert from "../ui/Alert";
+import Avatar from "../ui/Avatar";
 import { validateAdminUser } from "../../utils/validators";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
